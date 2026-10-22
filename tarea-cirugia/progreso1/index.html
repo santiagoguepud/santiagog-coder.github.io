@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulación Clínica: Inmunidad, Nutrición y Cicatrización</title>
+<meta name="description" content="Simulación clínica interactiva sobre nutrición quirúrgica, soporte enteral, reconstrucción cutánea y viabilidad tisular en pequeños animales.">
+<meta property="og:title" content="Simulación Clínica: Inmunidad, Nutrición y Cicatrización">
+<meta property="og:image" content="ogpreview.png">
+<link rel="icon" href="favicon.png">
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --linea:#334155; --txt:#e2e8f0; --mut:#94a3b8;
+    --ok:#22c55e; --err:#f43f5e; --acc:#38bdf8;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; background:var(--bg); color:var(--txt);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    display:flex; justify-content:center; align-items:flex-start; padding:24px 16px;
+  }
+  .card{
+    width:100%; max-width:720px; background:var(--card); border-radius:16px;
+    box-shadow:0 12px 32px rgba(0,0,0,.45); padding:26px;
+  }
+  .badge{
+    display:inline-block; background:#0c4a6e; color:var(--acc);
+    font-size:.8rem; font-weight:600; padding:5px 12px; border-radius:999px;
+  }
+  .progreso{display:flex; justify-content:space-between; margin:16px 0 6px; font-size:.9rem; color:var(--mut)}
+  .barra{height:8px; background:var(--linea); border-radius:999px; overflow:hidden}
+  .barra div{height:100%; background:var(--acc); transition:width .4s ease}
+  .foto{
+    width:100%; max-height:300px; object-fit:cover; border-radius:12px;
+    margin:18px 0 8px; background:#0b1220; display:block;
+  }
+  .falta{
+    display:none; align-items:center; justify-content:center; height:120px;
+    border:1px dashed var(--linea); border-radius:12px; color:var(--mut);
+    font-size:.85rem; margin:18px 0 8px;
+  }
+  h2{font-size:1.2rem; margin:10px 0 6px}
+  .pregunta{font-size:1.02rem; line-height:1.55; margin:0 0 18px}
+  .opciones{display:grid; gap:10px}
+  .opcion{
+    width:100%; text-align:left; padding:14px 16px; border-radius:10px;
+    border:1px solid var(--linea); background:var(--bg); color:var(--txt);
+    font-size:.95rem; line-height:1.4; cursor:pointer; transition:border-color .2s, background .2s;
+  }
+  .opcion:hover:not(:disabled){border-color:var(--acc)}
+  .opcion:disabled{cursor:default; opacity:.6}
+  .opcion.ok{border-color:var(--ok); background:rgba(34,197,94,.15); opacity:1}
+  .opcion.bad{border-color:var(--err); background:rgba(244,63,94,.15); opacity:1}
+  .retro{display:none; margin-top:18px; padding:14px 16px; border-radius:10px; line-height:1.55; font-size:.93rem}
+  .retro.ok{display:block; background:rgba(34,197,94,.12); border-left:4px solid var(--ok)}
+  .retro.bad{display:block; background:rgba(244,63,94,.12); border-left:4px solid var(--err)}
+  .acciones{margin-top:18px; display:flex; justify-content:flex-end}
+  .btn{padding:12px 20px; border:0; border-radius:10px; font-size:.95rem; font-weight:600; cursor:pointer}
+  .btn-ok{background:var(--ok); color:#052e16}
+  .btn-retry{background:var(--err); color:#fff}
+  @media (max-width:480px){ .card{padding:18px} }
+</style>
+</head>
+<body>
+
+<main class="card" id="app" aria-live="polite"></main>
+
+<script>
+const NIVELES = {
+  1: "Nivel 1: Nutrición Quirúrgica",
+  2: "Nivel 2: Soporte Nutricional Enteral",
+  3: "Nivel 3: Reconstrucción Cutánea",
+  4: "Nivel 4: Comparación y Viabilidad"
+};
+
+const PASOS = [
+  {
+    nivel: 1,
+    titulo: "Estrés quirúrgico y respuesta neuroendocrina",
+    pregunta: "Tras una cirugía mayor, ¿qué patrón hormonal describe mejor la respuesta al estrés quirúrgico?",
+    opciones: [
+      { t: "Aumento de cortisol y glucagón, con hipercatabolismo y movilización de sustratos", ok: true,
+        r: "Fundamento: el eje hipotálamo-hipófisis-adrenal y el glucagón elevan la gluconeogénesis y la lipólisis, con proteólisis muscular. Este catabolismo deprime los linfocitos T y los macrófagos M2 reparadores. Las cuatro fases de cicatrización (hemostasia, inflamación, proliferación y remodelación) dependen de ese estado metabólico, por lo que sin soporte nutricional la reparación se compromete." },
+      { t: "Insulina elevada con hipoglucemia sostenida y anabolismo muscular", ok: false,
+        r: "Fallo metabólico: el estrés agudo no produce anabolismo ni hipoglucemia sostenida. Lo habitual es hiperglucemia por contrarregulación, y el animal queda sin sustrato para la reparación tisular." },
+      { t: "Aumento de melatonina, que suprime la inmunidad celular", ok: false,
+        r: "Error técnico: la melatonina no es el mediador principal del estrés quirúrgico. La depresión inmunitaria postoperatoria se explica por el cortisol y el hipercatabolismo." },
+      { t: "Caída de cortisol con anabolismo muscular inmediato", ok: false,
+        r: "Complicación metabólica: una caída de cortisol con anabolismo no ocurre en el estrés agudo. El riesgo real es el hipercatabolismo sostenido." }
+    ]
+  },
+  {
+    nivel: 1,
+    titulo: "Marcadores biológicos de alarma prequirúrgica",
+    pregunta: "Un paciente presenta albúmina sérica de 1.8 g/dL y 800 linfocitos/µL. ¿Qué riesgo es el más relevante antes de operar?",
+    opciones: [
+      { t: "Baja presión oncótica con edema intersticial y linfopenia que inhibe la fibroplasia, con alto riesgo de dehiscencia", ok: true,
+        r: "Fundamento: la albúmina sostiene la presión oncótica plasmática. Por debajo de 2.0 g/dL el líquido pasa al intersticio y produce edema que separa los bordes de la herida. La linfopenia (< 1000/µL) reduce la defensa frente a la contaminación bacteriana y la señalización necesaria para la fibroplasia. Ambos marcadores obligan a revalorar el momento quirúrgico y el soporte nutricional." },
+      { t: "Fallo circulatorio: la hipoalbuminemia aumenta la presión oncótica y no hay riesgo sobre la herida", ok: false,
+        r: "Error técnico: la hipoalbuminemia disminuye la presión oncótica, no la aumenta. Su efecto sobre la herida es el edema intersticial." },
+      { t: "Respuesta inmune excesiva: la linfopenia indica inflamación activa que acelera la cicatrización", ok: false,
+        r: "Error inmunológico: la linfopenia indica inmunosupresión o estrés, no una respuesta excesiva. Reduce la defensa frente a infección y retrasa la fibroplasia." },
+      { t: "Hiperviscosidad sanguínea que produce trombosis de la herida", ok: false,
+        r: "Complicación vascular: la hipoalbuminemia no produce hiperviscosidad. El riesgo sobre la herida es el edema y la inhibición de la cicatrización." }
+    ]
+  },
+  {
+    nivel: 2,
+    titulo: "Selección de la sonda enteral",
+    pregunta: "Un paciente con inapetencia de 5 días requiere soporte nutricional previsto por 7 a 10 días, sin disfunción gástrica. ¿Qué sonda es la más adecuada?",
+    opciones: [
+      { t: "Nasogástrica de pequeño calibre, de colocación rápida y sin anestesia prolongada", ok: true,
+        r: "Fundamento: para soporte de corto plazo la sonda nasogástrica es la de menor invasividad. Su calibre limita la densidad de la dieta, que debe ser líquida y diluida para evitar obstrucciones. Se elige cuando el estómago funciona y el tiempo previsto no justifica una sonda fija." },
+      { t: "Gastrostomía percutánea (PEG), por ser la sonda de elección en cualquier paciente anoréxico", ok: false,
+        r: "Sobreuso invasivo: la PEG requiere endoscopia y anestesia, y se reserva para soporte prolongado. Usarla en 7 a 10 días expone al animal a riesgos sin beneficio." },
+      { t: "Yeyunostomía, por evitar por completo el reflujo y la aspiración", ok: false,
+        r: "Complicación quirúrgica: la yeyunostomía requiere laparotomía, con riesgo de peritonitis y fuga. No tiene indicación para un soporte corto sin disfunción gástrica." },
+      { t: "Esofagostomía cervical, por ser la única sonda con diámetro suficiente para dietas densas", ok: false,
+        r: "Complicación quirúrgica: la esofagostomía exige cirugía cervical y anestesia. No es la primera opción para un soporte corto, y el diámetro no es exclusivo de esta sonda." }
+    ]
+  },
+  {
+    nivel: 2,
+    titulo: "Colocación, fijación y complicaciones",
+    pregunta: "Tres días después de una esofagostomía, el animal presenta inflamación cervical, fiebre y salida de líquido alimenticio alrededor del estoma. ¿Cuál es la sospecha y la conducta inicial?",
+    opciones: [
+      { t: "Fuga de contenido con celulitis: revisar la fijación y la sonda, limpiar el sitio y tratar con antimicrobianos", ok: true,
+        r: "Fundamento: una fijación deficiente o un estoma que no cerró permiten que la dieta infiltre el tejido subcutáneo y produzca celulitis. Se revisa la sutura (sandalia romana o finger trap), se evalúa retirar la sonda y se inicia terapia antimicrobiana guiada por criterio clínico o cultivo. Es una complicación grave que puede avanzar a sepsis." },
+      { t: "Hematoma normal de la colocación: basta observar durante una semana", ok: false,
+        r: "Error de manejo: la inflamación con fiebre y salida de líquido no es un hematoma esperable. Esperar sin intervenir retrasa el tratamiento de una celulitis." },
+      { t: "Estenosis esofágica por dilatación excesiva: indicar dilatación inmediata con bujías", ok: false,
+        r: "Complicación tardía: la estenosis se manifiesta semanas después con regurgitación, no con fiebre ni fuga en los primeros días. Dilatar en esta fase agravaría la lesión." },
+      { t: "Neumonía por aspiración: suspender la sonda y ofrecer alimento oral para estimular la deglución", ok: false,
+        r: "Riesgo de aspiración: ofrecer alimento oral sin valorar la vía respiratoria aumenta el riesgo de neumonía y no resuelve la fuga." }
+    ]
+  },
+  {
+    nivel: 3,
+    titulo: "Plastias locales y líneas de mínima tensión",
+    pregunta: "Una cicatriz contracturada en el párpado inferior tracciona el párpado y genera ectropión. ¿Qué plastia y criterio aplicas?",
+    opciones: [
+      { t: "Plastia en Z orientada según las líneas de mínima tensión cutánea, para redistribuir la tensión", ok: true,
+        r: "Fundamento: la plastia en Z cambia la dirección de la cicatriz y alarga la línea de cierre, liberando la contractura que tracciona el párpado. Orientarla según las LCLT reduce la tensión sobre la piel y previene la distorsión anatómica. Relaciona este criterio con tu fotografía del paso 5." },
+      { t: "Avance simple sin liberación: estirar la piel hacia el defecto", ok: false,
+        r: "Complicación quirúrgica: el avance sin liberación concentra la tensión en el borde y puede producir ectropión o distorsión palpebral." },
+      { t: "Injerto de espesor total para cubrir la zona, sin alterar la tensión de los bordes", ok: false,
+        r: "Necrosis por isquemia: el injerto no corrige la contractura. Sobre un lecho con tensión alta y vascularización limitada, el riesgo de fallo por cizallamiento es elevado." },
+      { t: "Cierre por segunda intención, dejando que la contracción cierre el defecto", ok: false,
+        r: "Error técnico: la contracción secundaria agrava la distorsión en zonas de movilidad. Ignorar las LCLT produce deformidad funcional." }
+    ]
+  },
+  {
+    nivel: 3,
+    titulo: "Colgajos de patrón axial frente a injertos",
+    pregunta: "Un defecto extenso con exposición ósea, en una zona de escasa vascularización, necesita cobertura. ¿Qué opción tiene mayor probabilidad de éxito?",
+    opciones: [
+      { t: "Colgajo de patrón axial (por ejemplo, toracodorsal o epigástrico superficial) con pedículo vascular directo, sin torsión ni acodamiento", ok: true,
+        r: "Fundamento: el colgajo de patrón axial conserva una arteria y una vena nutricias directas, por lo que puede cubrir lechos pobremente vascularizados. Su elevación debe respetar el pedículo y evitar torsiones, que generan isquemia. La elevación del músculo cutáneo del tronco preserva la irrigación del colgajo." },
+      { t: "Injerto libre de piel de espesor total sobre hueso sin periostio, para ahorrar tiempo quirúrgico", ok: false,
+        r: "Necrosis por isquemia: el injerto depende de la imbibición y de la inosculación. Sobre un lecho avascular no recibe suministro y se pierde por completo." },
+      { t: "Colgajo con pedículo acodado para ganar longitud, asumiendo que el flujo se mantiene", ok: false,
+        r: "Isquemia pedicular: el acodamiento compromete la arteria nutricia y lleva a necrosis parcial o total del colgajo." },
+      { t: "Plastia en Z simple sobre el hueso, porque la tensión baja permite el cierre sin irrigación adicional", ok: false,
+        r: "Complicación quirúrgica: la plastia depende de la vascularidad del lecho y de un cierre sin tensión. No cubre un defecto extenso con hueso expuesto." }
+    ]
+  },
+  {
+    nivel: 4,
+    titulo: "Viabilidad del injerto libre",
+    pregunta: "¿Cuál es la secuencia correcta de supervivencia de un injerto libre de piel?",
+    opciones: [
+      { t: "Imbibición plasmática (0–48 h), luego inosculación capilar (48–72 h) y finalmente revascularización y organización", ok: true,
+        r: "Fundamento: el injerto sobrevive primero por imbibición, absorbiendo plasma del lecho, y después se conecta con la red capilar del receptor mediante inosculación. La revascularización y la organización posteriores dan viabilidad definitiva. Los fallos típicos son el cizallamiento, el hematoma que despega el injerto y los lechos avasculares, como tendón o hueso sin periostio." },
+      { t: "Inosculación en las primeras 12 horas, antes de que el injerto absorba plasma", ok: false,
+        r: "Fallo de cronología: sin imbibición previa no hay contacto con la red capilar. La inosculación no ocurre en 12 horas y el injerto se pierde." },
+      { t: "Revascularización a las 24 horas, con angiogénesis completa antes de la imbibición", ok: false,
+        r: "Necrosis por isquemia: la revascularización es la última fase. Sin imbibición ni inosculación previas, el injerto no recibe irrigación en ese plazo." },
+      { t: "Crecimiento de tejido nuevo desde la dermis del donante durante las dos primeras semanas, sin depender del lecho", ok: false,
+        r: "Error técnico: el injerto depende del lecho receptor para sobrevivir en sus primeras horas. Sin lecho vascularizado se pierde por cizallamiento o hematoma." }
+    ]
+  },
+  {
+    nivel: 4,
+    titulo: "Matriz de decisión: plastia, colgajo o injerto",
+    pregunta: "Un defecto pequeño en el dorso, con lecho bien vascularizado y bordes con poca tensión. ¿Cuál es la opción de menor complejidad y riesgo?",
+    opciones: [
+      { t: "Plastia local (avance o Z), que cierra sin tejido donante ni dependencia de un injerto", ok: true,
+        r: "Fundamento: con lecho vascularizado y tensión baja, la plastia local ofrece la mejor relación entre ventajas y riesgos. Cierra de forma primaria, sin morbilidad del donante, y se nutre de los bordes. Los colgajos se reservan para lechos deficientes o tensiones altas, y el criterio final depende de la localización." },
+      { t: "Colgajo axial, porque siempre es superior a cualquier otra opción", ok: false,
+        r: "Morbilidad innecesaria: el colgajo sacrifica un territorio vascular y añade riesgo de torsión, sin beneficio en un defecto que admite cierre local." },
+      { t: "Injerto libre, porque no requiere disección ni tensión de los bordes", ok: false,
+        r: "Riesgo de cizallamiento: el injerto depende de la imbibición y puede perderse por hematoma o movimiento. No es la opción más segura en este caso." },
+      { t: "Cierre por segunda intención, porque evita cualquier complicación quirúrgica", ok: false,
+        r: "Retraso de cicatrización: la contracción prolongada genera cicatriz deformante, sin justificación en un defecto que admite cierre primario." }
+    ]
+  }
+];
+
+let paso = 0;
+let aciertos = 0;
+let primerIntento = true;
+let opsActuales = [];
+let respondido = false;
+
+function barajar(arr) {
+  return arr.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+}
+
+function mostrar() {
+  const p = PASOS[paso];
+  opsActuales = barajar(p.opciones);
+  respondido = false;
+  const n = paso + 1;
+  const pct = Math.round(paso / PASOS.length * 100);
+
+  document.getElementById("app").innerHTML = `
+    <span class="badge">${NIVELES[p.nivel]}</span>
+    <div class="progreso"><span>Paso ${n} de ${PASOS.length}</span><span>${pct}%</span></div>
+    <div class="barra"><div style="width:${pct}%"></div></div>
+    <img class="foto" src="img/paso${n}.jpg" alt="Imagen del paso ${n}"
+         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+    <div class="falta">Falta la imagen img/paso${n}.jpg</div>
+    <h2>${p.titulo}</h2>
+    <p class="pregunta">${p.pregunta}</p>
+    <div class="opciones">
+      ${opsActuales.map((o, k) => `<button class="opcion" data-k="${k}">${o.t}</button>`).join("")}
+    </div>
+    <div class="retro" id="retro"></div>
+    <div class="acciones" id="acciones"></div>`;
+
+  document.querySelectorAll(".opcion").forEach(b =>
+    b.addEventListener("click", () => responder(+b.dataset.k))
+  );
+}
+
+function responder(k) {
+  if (respondido) return;
+  respondido = true;
+
+  const elegida = opsActuales[k];
+  const correcta = opsActuales.find(o => o.ok);
+  const botones = document.querySelectorAll(".opcion");
+
+  botones.forEach((b, idx) => {
+    b.disabled = true;
+    if (opsActuales[idx].ok) b.classList.add("ok");
+  });
+  botones[k].classList.add(elegida.ok ? "ok" : "bad");
+
+  const retro = document.getElementById("retro");
+  retro.className = "retro " + (elegida.ok ? "ok" : "bad");
+  retro.innerHTML = elegida.ok
+    ? `<strong>✔ Correcto.</strong> ${elegida.r}`
+    : `<strong>✘ Incorrecto.</strong> ${elegida.r}<br><br><strong>Respuesta correcta:</strong> ${correcta.r}`;
+
+  if (elegida.ok && primerIntento) aciertos++;
+  primerIntento = false;
+
+  const acc = document.getElementById("acciones");
+  if (elegida.ok) {
+    acc.innerHTML = `<button class="btn btn-ok" id="sig">
+      ${paso < PASOS.length - 1 ? "Continuar procedimiento →" : "Ver resultado final"}</button>`;
+    document.getElementById("sig").onclick = siguiente;
+  } else {
+    acc.innerHTML = `<button class="btn btn-retry" id="reint">↺ Reintentar este paso</button>`;
+    document.getElementById("reint").onclick = mostrar;
+  }
+}
+
+function siguiente() {
+  paso++;
+  if (paso >= PASOS.length) return final();
+  primerIntento = true;
+  mostrar();
+}
+
+function final() {
+  const total = PASOS.length;
+  const pct = Math.round(aciertos / total * 100);
+  const msg = aciertos >= 7
+    ? "Relacionas bien la inmunidad, la nutrición y la cicatrización con las decisiones quirúrgicas. Tu razonamiento clínico va bien encaminado."
+    : aciertos >= 5
+      ? "Buen desempeño. Repasa los niveles donde dudaste antes de presentar el trabajo."
+      : "Repasa los niveles 3 y 4 con calma. La reconstrucción se entiende mejor comparando casos, y cada intento deja una lección.";
+
+  document.getElementById("app").innerHTML = `
+    <span class="badge">Simulación completada</span>
+    <h2>Resultado: ${aciertos} de ${total} al primer intento</h2>
+    <div class="barra"><div style="width:${pct}%"></div></div>
+    <p class="pregunta" style="margin-top:18px">${msg}</p>
+    <div class="acciones"><button class="btn btn-ok" id="reiniciar">Reiniciar simulación</button></div>`;
+
+  document.getElementById("reiniciar").onclick = () => {
+    paso = 0; aciertos = 0; primerIntento = true; mostrar();
+  };
+}
+
+mostrar();
+</script>
+</body>
+</html>
