@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio Estudiantil: Técnicas Quirúrgicas del Sistema Urinario | UDLA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --udla-red: #b91c1c;
+      --udla-red-dark: #7f1d1d;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --bg-base: #f8fafc;
+      --rinon-accent: #dc2626;
+      --ureter-accent: #d97706;
+      --vejiga-accent: #0284c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(at 15% 12%, rgba(185, 28, 28, 0.05) 0px, transparent 50%),
+        radial-gradient(at 85% 20%, rgba(2, 132, 199, 0.05) 0px, transparent 50%),
+        radial-gradient(at 50% 90%, rgba(217, 119, 6, 0.04) 0px, transparent 50%);
+      color: var(--slate-900);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .top-accent-bar {
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--udla-red-dark), var(--udla-red), #ef4444);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ENCABEZADO CENTRADO */
+    .hero-header {
+      text-align: center;
+      padding: 52px 20px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ESPACIO RESERVADO PARA logo_udla.png */
+    .logo-slot {
+      width: 240px;
+      height: 92px;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 25px -8px rgba(15, 23, 42, 0.06);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .logo-slot.loaded {
+      border-style: solid;
+      border-color: rgba(226, 232, 240, 0.9);
+      width: auto;
+      min-width: 180px;
+    }
+
+    .logo-slot img {
+      max-height: 68px;
+      max-width: 220px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .hero-header h1 {
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--slate-900);
+      max-width: 780px;
+      line-height: 1.2;
+    }
+
+    /* TRES BOTONES INTERACTIVOS */
+    .modules-section {
+      padding: 20px 0 60px;
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 860px) {
+      .modules-grid {
+        grid-template-columns: 1fr;
+        max-width: 440px;
+        margin: 0 auto;
+      }
+    }
+
+    .nav-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      text-decoration: none;
+      color: inherit;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 28px 26px;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.08);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+    }
+
+    .nav-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: var(--card-accent);
+      opacity: 0.85;
+      transition: width 0.25s ease;
+    }
+
+    .nav-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 40px -12px rgba(15, 23, 42, 0.14);
+      border-color: var(--card-accent);
+    }
+
+    .nav-card:hover::before {
+      width: 7px;
+    }
+
+    .nav-card:active {
+      transform: translateY(-2px);
+    }
+
+    .card-rinon { --card-accent: var(--rinon-accent); }
+    .card-ureteres { --card-accent: var(--ureter-accent); }
+    .card-vejiga { --card-accent: var(--vejiga-accent); }
+
+    .card-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .icon-box {
+      width: 60px;
+      height: 60px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-card:hover .icon-box {
+      transform: scale(1.08) rotate(-3deg);
+    }
+
+    .card-rinon .icon-box {
+      background: #fef2f2;
+      color: var(--rinon-accent);
+      border: 1px solid #fecaca;
+    }
+
+    .card-ureteres .icon-box {
+      background: #fffbeb;
+      color: var(--ureter-accent);
+      border: 1px solid #fde68a;
+    }
+
+    .card-vejiga .icon-box {
+      background: #f0f9ff;
+      color: var(--vejiga-accent);
+      border: 1px solid #bae6fd;
+    }
+
+    .card-title-group span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-500);
+      margin-bottom: 3px;
+    }
+
+    .card-title-group h2 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--slate-900);
+      line-height: 1.2;
+    }
+
+    .arrow-circle {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--slate-700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .nav-card:hover .arrow-circle {
+      background: var(--card-accent);
+      color: #ffffff;
+      transform: translateX(4px);
+    }
+
+    /* PIE DE PÁGINA */
+    .site-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--slate-200);
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .footer-author {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    .footer-task {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--slate-700);
+    }
+
+    .footer-meta {
+      font-size: 0.8rem;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-accent-bar"></div>
+
+  <!-- ENCABEZADO CENTRADO -->
+  <header class="hero-header container">
+    <div class="logo-slot" id="udla-logo-box">
+      <img
+        src="logo_udla.png"
+        alt="Logo UDLA"
+        onload="document.getElementById('udla-logo-box').classList.add('loaded')"
+        onerror="this.style.display='none'"
+      />
+    </div>
+
+    <h1>Portafolio Estudiantil: Técnicas Quirúrgicas del Sistema Urinario</h1>
+  </header>
+
+  <!-- TRES BOTONES INTERACTIVOS -->
+  <main class="modules-section container">
+    <div class="modules-grid">
+
+      <!-- BOTÓN 1: RIÑONES -->
+      <a href="rinon/" class="nav-card card-rinon" aria-label="Ir al módulo de Riñones">
+        <div class="card-left">
+          <div class="icon-box">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 3.5c-3.5 0-6.5 2.7-6.5 7 0 2.1.8 3.6 1.5 4.7.8 1.2.8 2.8-.2 3.8-1 1-1.3 2.5.4 3 2.5.7 6.8-.9 8.3-4.8 1.5-3.9.5-10.7-3.5-13.7z"/>
+              <path d="M8.5 11.5H5c-1.1 0-2 .9-2 2V19"/>
+              <path d="M8.8 9.2H6"/>
+            </svg>
+          </div>
+          <div class="card-title-group">
+            <span>Módulo 01</span>
+            <h2>Riñones</h2>
+          </div>
+        </div>
+        <span class="arrow-circle">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </span>
+      </a>
+
+      <!-- BOTÓN 2: URÉTERES -->
+      <a href="ureteres/" class="nav-card card-ureteres" aria-label="Ir al módulo de Uréteres">
+        <div class="card-left">
+          <div class="icon-box">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3c0 4 3 5 3 9s-2 5-2 9"/>
+              <path d="M18 3c0 4-3 5-3 9s2 5 2 9"/>
+              <circle cx="9" cy="12" r="1.5" fill="currentColor"/>
+              <path d="M12 7v10" stroke-dasharray="2 3"/>
+            </svg>
+          </div>
+          <div class="card-title-group">
+            <span>Módulo 02</span>
+            <h2>Uréteres</h2>
+          </div>
+        </div>
+        <span class="arrow-circle">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </span>
+      </a>
+
+      <!-- BOTÓN 3: VEJIGA Y URETRA -->
+      <a href="vejiga-uretra/" class="nav-card card-vejiga" aria-label="Ir al módulo de Vejiga y Uretra">
+        <div class="card-left">
+          <div class="icon-box">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 3l2 4"/>
+              <path d="M17 3l-2 4"/>
+              <path d="M12 6c-4.5 0-7.5 3-7.5 7 0 3.3 2.5 5.5 5.5 6v3h4v-3c3-.5 5.5-2.7 5.5-6 0-4-3-7-7.5-7z"/>
+            </svg>
+          </div>
+          <div class="card-title-group">
+            <span>Módulo 03</span>
+            <h2>Vejiga y Uretra</h2>
+          </div>
+        </div>
+        <span class="arrow-circle">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </span>
+      </a>
+
+    </div>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p class="footer-author">Autor: Santiago Guepud</p>
+      <p class="footer-task">Portafolio Estudiantil: Técnicas Quirúrgicas del Sistema Urinario</p>
+      <p class="footer-meta">Universidad de las Américas (UDLA) · Medicina Veterinaria · Cirugía Veterinaria II (MVET4331)</p>
+    </div>
+  </footer>
+
+</body>
+</html>
