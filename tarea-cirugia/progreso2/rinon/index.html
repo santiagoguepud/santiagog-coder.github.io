@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cirugía de Riñón | Portafolio Quirúrgico MVET4331 - UDLA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --udla-red: #b91c1c;
+      --udla-red-dark: #7f1d1d;
+      --rinon-accent: #dc2626;
+      --rinon-soft: #fef2f2;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --bg-base: #f8fafc;
+      --surface: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(at 10% 10%, rgba(220, 38, 38, 0.05) 0px, transparent 50%),
+        radial-gradient(at 90% 85%, rgba(15, 23, 42, 0.04) 0px, transparent 50%);
+      color: var(--slate-900);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      line-height: 1.55;
+    }
+
+    .top-accent-bar {
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--udla-red-dark), var(--rinon-accent), #ef4444);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* BARRA DE NAVEGACIÓN SUPERIOR */
+    .viewer-header {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--slate-200);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.06);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .left-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      background: #f1f5f9;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--slate-200);
+      transition: all 0.2s ease;
+    }
+
+    .btn-back:hover {
+      background: #e2e8f0;
+      color: var(--slate-900);
+    }
+
+    .module-title span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--rinon-accent);
+    }
+
+    .module-title h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--slate-900);
+    }
+
+    /* BOTONES DE SECCIÓN + FLECHAS */
+    .nav-controls-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-tabs {
+      display: flex;
+      align-items: center;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--slate-200);
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: none;
+      background: transparent;
+      color: var(--slate-700);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--slate-900);
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .tab-btn.active {
+      background: var(--rinon-accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px -2px rgba(220, 38, 38, 0.35);
+    }
+
+    .arrow-pair {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .arrow-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--slate-200);
+      background: #ffffff;
+      color: var(--slate-800);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .arrow-btn:hover:not(:disabled) {
+      border-color: var(--rinon-accent);
+      color: var(--rinon-accent);
+      background: var(--rinon-soft);
+    }
+
+    .arrow-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* CONTENIDO PRINCIPAL */
+    .stage {
+      flex: 1;
+      padding: 28px 0 52px;
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+      animation: fadeSlide 0.24s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--slate-200);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.07);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--slate-200);
+      flex-wrap: wrap;
+    }
+
+    .card-head h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--slate-900);
+    }
+
+    .card-head p {
+      font-size: 0.9rem;
+      color: var(--slate-500);
+      margin-top: 3px;
+    }
+
+    .badge-pill {
+      background: var(--rinon-soft);
+      color: var(--rinon-accent);
+      border: 1px solid #fecaca;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* SVG Y CONTENEDORES */
+    .svg-box {
+      width: 100%;
+      overflow-x: auto;
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .flow-svg {
+      width: 100%;
+      min-width: 780px;
+      height: auto;
+      display: block;
+    }
+
+    /* GRID INFOGRAFÍA */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 22px;
+    }
+
+    .info-panel {
+      background: #f8fafc;
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .info-panel h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--slate-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .shield-panel {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+
+    .shield-panel h3 {
+      color: #065f46;
+    }
+
+    .spec-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--slate-700);
+    }
+
+    .spec-list li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .spec-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--rinon-accent);
+      font-weight: 800;
+    }
+
+    .shield-panel .spec-list li::before {
+      color: #059669;
+    }
+
+    /* GALERÍA DE IMÁGENES */
+    .img-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .img-card {
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+
+    .img-card img {
+      width: 100%;
+      height: 185px;
+      object-fit: contain;
+      background: #ffffff;
+      display: block;
+    }
+
+    .img-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      height: 145px;
+      padding: 12px;
+      background: #f1f5f9;
+      color: var(--slate-500);
+      font-size: 0.76rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .img-fallback code {
+      margin-top: 6px;
+      background: #e2e8f0;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-size: 0.7rem;
+      word-break: break-all;
+      color: var(--slate-800);
+    }
+
+    .img-card figcaption {
+      padding: 10px 12px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--slate-700);
+    }
+
+    /* TABLA COMPARATIVA */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--slate-200);
+    }
+
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+    }
+
+    .comp-table th {
+      background: var(--slate-900);
+      color: #ffffff;
+      text-align: left;
+      padding: 13px 15px;
+      font-weight: 700;
+    }
+
+    .comp-table td {
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+      color: var(--slate-700);
+    }
+
+    .comp-table tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .tech-tag {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      background: #fee2e2;
+      color: var(--udla-red);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    /* ESQUEMA Y SUTURA */
+    .suture-card {
+      margin-top: 16px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 18px;
+      font-size: 0.9rem;
+      color: var(--slate-800);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .suture-card h4 {
+      color: #1e40af;
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    /* PIE DE PÁGINA */
+    .site-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--slate-200);
+      padding: 22px 20px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--slate-500);
+    }
+
+    .site-footer strong {
+      color: var(--slate-900);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-accent-bar"></div>
+
+  <!-- BARRA SUPERIOR CON BOTONES DE SECCIÓN Y FLECHAS -->
+  <header class="viewer-header">
+    <div class="container header-inner">
+      <div class="left-group">
+        <a href="../" class="btn-back" title="Volver al Dashboard principal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Dashboard
+        </a>
+        <div class="module-title">
+          <span>Módulo 01 · Parénquima Renal</span>
+          <h1>Cirugía de Riñón</h1>
+        </div>
+      </div>
+
+      <!-- BOTONES: ALGORITMO | INFOGRAFÍA | TABLA | ESQUEMA + FLECHAS -->
+      <div class="nav-controls-wrap">
+        <nav class="section-tabs" aria-label="Vistas del módulo Riñón">
+          <button class="tab-btn active" data-target="algoritmo">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4v11h-4"/></svg>
+            Algoritmo
+          </button>
+          <button class="tab-btn" data-target="infografia">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            Infografía
+          </button>
+          <button class="tab-btn" data-target="tabla">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/></svg>
+            Tabla
+          </button>
+          <button class="tab-btn" data-target="esquema">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Esquema
+          </button>
+        </nav>
+
+        <div class="arrow-pair">
+          <button id="prev-btn" class="arrow-btn" title="Anterior (←)" aria-label="Vista anterior">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button id="next-btn" class="arrow-btn" title="Siguiente (→)" aria-label="Siguiente vista">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container stage">
+
+    <!-- ============================================================
+         1. ALGORITMO DE DECISIÓN CLÍNICO-QUIRÚRGICA
+    ============================================================= -->
+    <section id="algoritmo" class="view-panel active">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Algoritmo de Decisión: Nefrolitiasis, Hidronefrosis y Neoplasia Renal</h2>
+            <p>Criterios clínico-quirúrgicos para decidir entre preservación de nefronas o ureteronefrectomía.</p>
+          </div>
+          <span class="badge-pill">1 / 4 · Toma de Decisiones</span>
+        </div>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 980 470" class="flow-svg" role="img" aria-label="Algoritmo clínico-quirúrgico de riñón">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+              </marker>
+            </defs>
+
+            <!-- NIVEL 1 -->
+            <rect x="250" y="14" width="480" height="62" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+            <text x="490" y="37" text-anchor="middle" font-weight="800" font-size="13" fill="#991b1b">1. EVALUACIÓN FUNCIONAL Y TRIAJE PREOPERATORIO</text>
+            <text x="490" y="57" text-anchor="middle" font-size="11.5" fill="#7f1d1d">SDMA, Creatinina, BUN, Fósforo, Uroanálisis + Cultivo (pielocentesis) · Estabilizar azotemia/hipercalemia</text>
+
+            <line x1="490" y1="76" x2="490" y2="104" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <!-- NIVEL 2 -->
+            <rect x="210" y="106" width="560" height="62" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="490" y="129" text-anchor="middle" font-weight="800" font-size="13" fill="#1e40af">2. DIAGNÓSTICO POR IMAGEN Y FUNCIÓN RENAL DIFERENCIAL</text>
+            <text x="490" y="149" text-anchor="middle" font-size="11.5" fill="#1e3a8a">Ecografía Doppler (grosor cortical, dilatación pélvica) + Urografía excretora / TC / Gammagrafía (TFG individual)</text>
+
+            <!-- BIFURCACIÓN EN 3 RAMAS -->
+            <path d="M 330 168 L 330 192 L 165 192 L 165 215" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+            <line x1="490" y1="168" x2="490" y2="215" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+            <path d="M 650 168 L 650 192 L 815 192 L 815 215" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <!-- RAMA 1: NEFROLITOS -->
+            <rect x="20" y="217" width="290" height="68" rx="9" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+            <text x="165" y="239" text-anchor="middle" font-weight="800" font-size="12" fill="#0f172a">A. NEFROLITIASIS</text>
+            <text x="165" y="257" text-anchor="middle" font-size="10.8" fill="#334155">¿Obstrucción, infección refractaria,</text>
+            <text x="165" y="272" text-anchor="middle" font-size="10.8" fill="#334155">dolor o deterioro progresivo de TFG?</text>
+
+            <line x1="165" y1="285" x2="165" y2="312" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="20" y="314" width="290" height="136" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+            <text x="165" y="335" text-anchor="middle" font-weight="800" font-size="11.5" fill="#065f46">PRESERVACIÓN RENAL</text>
+            <text x="165" y="355" text-anchor="middle" font-size="10.8" fill="#064e3b">• Asintomático sin obstrucción: Manejo médico.</text>
+            <text x="165" y="375" text-anchor="middle" font-size="10.8" fill="#064e3b">• Pelvis muy dilatada (cálculo pélvico):</text>
+            <text x="165" y="391" text-anchor="middle" font-weight="700" font-size="10.8" fill="#064e3b">Pielolitotomía (no corta parénquima).</text>
+            <text x="165" y="412" text-anchor="middle" font-size="10.8" fill="#064e3b">• Cálculo coraliforme / parénquima normal:</text>
+            <text x="165" y="428" text-anchor="middle" font-weight="700" font-size="10.8" fill="#064e3b">Nefrotomía anatrófica (línea de Brödel).</text>
+
+            <!-- RAMA 2: HIDRONEFROSIS / PIONEFROSIS -->
+            <rect x="345" y="217" width="290" height="68" rx="9" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+            <text x="490" y="239" text-anchor="middle" font-weight="800" font-size="12" fill="#0f172a">B. HIDRONEFROSIS / PIONEFROSIS</text>
+            <text x="490" y="257" text-anchor="middle" font-size="10.8" fill="#334155">Evaluar parénquima remanente y</text>
+            <text x="490" y="272" text-anchor="middle" font-size="10.8" fill="#334155">función del riñón contralateral</text>
+
+            <line x1="490" y1="285" x2="490" y2="312" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="345" y="314" width="290" height="136" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+            <text x="490" y="335" text-anchor="middle" font-weight="800" font-size="11.5" fill="#92400e">CONDUCTA SEGÚN VIABILIDAD</text>
+            <text x="490" y="355" text-anchor="middle" font-size="10.8" fill="#78350f">• Parénquima viable (&gt;25% TFG): Resolver</text>
+            <text x="490" y="371" text-anchor="middle" font-size="10.8" fill="#78350f">causa ureteral o colocar sistema SUB.</text>
+            <text x="490" y="393" text-anchor="middle" font-size="10.8" fill="#78350f">• Riñón terminal (saco hidronefrótico o</text>
+            <text x="490" y="409" text-anchor="middle" font-size="10.8" fill="#78350f">pionefrosis) + contralateral sano (&gt;50% TFG):</text>
+            <text x="490" y="428" text-anchor="middle" font-weight="700" font-size="10.8" fill="#92400e">Ureteronefrectomía total.</text>
+
+            <!-- RAMA 3: NEOPLASIA / TRAUMA SEVERO -->
+            <rect x="670" y="217" width="290" height="68" rx="9" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+            <text x="815" y="239" text-anchor="middle" font-weight="800" font-size="12" fill="#0f172a">C. NEOPLASIA O TRAUMA HILIAR</text>
+            <text x="815" y="257" text-anchor="middle" font-size="10.8" fill="#334155">Estadificación torácica/abdominal (TC) +</text>
+            <text x="815" y="272" text-anchor="middle" font-size="10.8" fill="#334155">invasión de vena cava caudal</text>
+
+            <line x1="815" y1="285" x2="815" y2="312" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="670" y="314" width="290" height="136" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="815" y="335" text-anchor="middle" font-weight="800" font-size="11.5" fill="#991b1b">RESECCIÓN ONCOLÓGICA / TRAUMA</text>
+            <text x="815" y="355" text-anchor="middle" font-size="10.8" fill="#7f1d1d">• Masa unilateral + contralateral funcional:</text>
+            <text x="815" y="372" text-anchor="middle" font-weight="700" font-size="10.8" fill="#7f1d1d">Ureteronefrectomía radical en bloque.</text>
+            <text x="815" y="394" text-anchor="middle" font-size="10.8" fill="#7f1d1d">• Masa polar localizada o enfermedad bilateral</text>
+            <text x="815" y="410" text-anchor="middle" font-size="10.8" fill="#7f1d1d">(ej. cistadenocarcinoma): Nefrectomía</text>
+            <text x="815" y="426" text-anchor="middle" font-weight="700" font-size="10.8" fill="#7f1d1d">parcial (márgenes &gt; 1 cm).</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2. INFOGRAFÍA TÉCNICA E INSTRUMENTAL
+    ============================================================= -->
+    <section id="infografia" class="view-panel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Infografía Técnica: Instrumental Específico, Pasos Clave y Complicaciones</h2>
+            <p>Control vascular atraumático y protocolos de preservación cortical.</p>
+          </div>
+          <span class="badge-pill">2 / 4 · Técnica Quirúrgica</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="info-panel">
+            <h3>Instrumental Específico</h3>
+            <ul class="spec-list">
+              <li><strong>Separadores autoestáticos:</strong> Balfour o Gosset para exposición amplia de la fosa sublumbar en celiotomía xifopúbica.</li>
+              <li><strong>Pinzas vasculares atraumáticas:</strong> Clamps <em>Bulldog</em> (Dieffenbach/DeBakey) o pinza vascular <em>Satinsky</em> para oclusión temporal de arteria renal (máx. 20 min de isquemia caliente).</li>
+              <li><strong>Disección hiliar:</strong> Pinzas ángulo recto <em>Mixter</em> (Baby Mixter en gatos) para aislar individualmente arteria y vena renal.</li>
+              <li><strong>Corte parenquimatoso:</strong> Mango de bisturí plano (hoja N.° 10 u 11) para cortar la cápsula y el dorso del mango para disección roma cortical.</li>
+            </ul>
+          </div>
+
+          <div class="info-panel">
+            <h3>Pasos Clave Intraoperatorios</h3>
+            <ul class="spec-list">
+              <li><strong>Movilización retroperitoneal:</strong> Incidir el peritoneo parietal lateral al riñón reflejando el duodeno (lado derecho) o colon descendente (lado izquierdo).</li>
+              <li><strong>Control vascular selectivo:</strong> Ocluir únicamente la <strong>arteria renal</strong> (permitiendo drenaje venoso inicial) antes de incidir parénquima en nefrotomía.</li>
+              <li><strong>Incisión anatrófica:</strong> Cortar en el plano avascular de Brödel (borde convexo longitudinal), extraer urolitos y lavar pelvis con NaCl 0.9% tibio.</li>
+              <li><strong>Ligadura separada en nefrectomía:</strong> Ligar primero la <strong>arteria renal</strong> (evita congestión) y luego la vena renal; extirpar el uréter hasta la unión ureterovesical.</li>
+            </ul>
+          </div>
+
+          <div class="info-panel shield-panel">
+            <h3>Escudo Anti-Fugas y Anti-Estenosis</h3>
+            <ul class="spec-list">
+              <li><strong>Prevenir Fugas de Orina:</strong> Afrontar la <strong>cápsula renal</strong> sin espacios muertos; la presión de aposición cortical sella los túbulos colectores y evita urinomas retroperitoneales.</li>
+              <li><strong>Prevenir Fístula Arterio-Venosa:</strong> Jamás realizar ligadura en masa del pedículo renal en nefrectomía (riesgo de fístula AV o deslizamiento de ligadura).</li>
+              <li><strong>Prevenir Estenosis / Isquemia:</strong> Limitar isquemia caliente a <strong>&lt; 20 minutos</strong> (o usar hipotermia local con hielo estéril picado); comprobar permeabilidad ureteral con sonda antes de cerrar nefrotomía.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- GALERÍA CON FALLBACK LIMPIO PARA IMÁGENES PENDIENTES -->
+        <div class="img-strip">
+          <figure class="img-card">
+            <img src="../assets/img/rinon/inst-balfour-gosset.png" alt="Separadores Balfour y Gosset" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="img-fallback"><span>Pendiente subir:</span><code>assets/img/rinon/inst-balfour-gosset.png</code></div>
+            <figcaption>Separadores Balfour y Gosset para exposición retroperitoneal.</figcaption>
+          </figure>
+          <figure class="img-card">
+            <img src="../assets/img/rinon/inst-bulldog-satinsky.png" alt="Pinzas Bulldog y Satinsky" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="img-fallback"><span>Pendiente subir:</span><code>assets/img/rinon/inst-bulldog-satinsky.png</code></div>
+            <figcaption>Clamps vasculares Bulldog y Satinsky para isquemia controlada.</figcaption>
+          </figure>
+          <figure class="img-card">
+            <img src="../assets/img/rinon/inst-pinza-mixter.png" alt="Pinza Mixter de ángulo recto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="img-fallback"><span>Pendiente subir:</span><code>assets/img/rinon/inst-pinza-mixter.png</code></div>
+            <figcaption>Pinza Mixter de ángulo recto para disección del hilio renal.</figcaption>
+          </figure>
+          <figure class="img-card">
+            <img src="../assets/img/rinon/inst-bisturi-mango-plano.png" alt="Bisturí de mango plano" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="img-fallback"><span>Pendiente subir:</span><code>assets/img/rinon/inst-bisturi-mango-plano.png</code></div>
+            <figcaption>Bisturí de mango plano para disección roma del parénquima.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. TABLA COMPARATIVA DE TÉCNICAS QUIRÚRGICAS
+    ============================================================= -->
+    <section id="tabla" class="view-panel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Tabla Comparativa de Técnicas Quirúrgicas Renales</h2>
+            <p>Comparación según abordaje, etiología (urolitiasis vs. neoplasia), ventajas y riesgos.</p>
+          </div>
+          <span class="badge-pill">3 / 4 · Análisis Comparado</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th>Técnica y Abordaje</th>
+                <th>Indicaciones Clínicas</th>
+                <th>Ventajas Quirúrgicas</th>
+                <th>Desventajas y Complicaciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Nefrotomía Anatrófica (Bivalva)</strong><br><span class="tech-tag">Celiotomía media · Línea de Brödel</span></td>
+                <td>Nefrolitos coraliformes o múltiples en cálices renales con parénquima aún funcional.</td>
+                <td>Permite acceso directo a toda la pelvis y divertículos renales; preserva hasta el 80–85% de la TFG si el tiempo de isquemia es &lt; 20 min.</td>
+                <td>Reducción transitoria del 15–30% de la TFG por cicatrización cortical; hemorragia subcapsular o fuga urinaria si la cápsula se desgarra.</td>
+              </tr>
+              <tr>
+                <td><strong>Pielolitotomía</strong><br><span class="tech-tag">Abordaje dorsal del hilio</span></td>
+                <td>Urolito único alojado en pelvis renal y uréter proximal marcadamente dilatados.</td>
+                <td><strong>No secciona el parénquima renal</strong> ni requiere oclusión arterial (0% pérdida de nefronas por isquemia).</td>
+                <td>Solo viable cuando la pelvis está extrarrenal y dilatada; mayor riesgo de estenosis de la unión pieloureteral o fuga si la sutura pélvica queda tensa.</td>
+              </tr>
+              <tr>
+                <td><strong>Nefrectomía Parcial</strong><br><span class="tech-tag">Resección polar / cuña</span></td>
+                <td>Neoplasia localizada en un polo renal, quiste/absceso focal o trauma polar en pacientes con enfermedad renal bilateral.</td>
+                <td>Preserva masa nefronal crítica en pacientes azotémicos o con compromiso del riñón contralateral.</td>
+                <td>Técnicamente demandante; alto riesgo de hemorragia parenquimatosa y fístula urinaria si se abre un cáliz sin sellarlo adecuadamente.</td>
+              </tr>
+              <tr>
+                <td><strong>Ureteronefrectomía Total</strong><br><span class="tech-tag">Celiotomía xifopúbica completa</span></td>
+                <td>Neoplasia renal unilateral, hidronefrosis terminal, pionefrosis, avulsión hiliar o ectopia ureteral con riñón afuncional.</td>
+                <td>Resolución definitiva del foco séptico, doloroso o tumoral; elimina el uréter completo evitando empiema del muñón ureteral.</td>
+                <td><strong>Contraindicada</strong> si el riñón contralateral tiene TFG insuficiente; riesgo de hemorragia catastrófica si desliza la ligadura arterial.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. ESQUEMA ANATÓMICO Y PROTOCOLO DE SUTURA
+    ============================================================= -->
+    <section id="esquema" class="view-panel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Esquema Anatómico, Abordajes y Protocolo de Sutura Renal</h2>
+            <p>Relaciones neurovasculares, plano avascular de Brödel y cierre capsular atraumático.</p>
+          </div>
+          <span class="badge-pill">4 / 4 · Anatomía y Suturas</span>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="info-panel">
+              <h3>Abordaje e Irrigación Renal Aplicada</h3>
+              <ul class="spec-list">
+                <li><strong>Abordaje estándar (Celiotomía línea media):</strong> Desde apófisis xifoides hasta pubis; permite explorar ambos riñones, uréteres y vejiga en un mismo tiempo quirúrgico (preferido frente al abordaje paracostal por el flanco).</li>
+                <li><strong>Asimetría anatómica clave:</strong> El <strong>riñón derecho</strong> es más craneal y está íntimamente adherido a la vena cava caudal y al lóbulo caudado del hígado (requiere seccionar el ligamento hepatorrenal).</li>
+                <li><strong>Línea avascular de Brödel:</strong> Zona de mínima vascularización localizada ligeramente dorsal al borde lateral convexo del riñón, donde convergen las ramas dorsal y ventral de la arteria renal.</li>
+              </ul>
+            </div>
+
+            <div class="suture-card">
+              <h4>Materiales de Sutura y Patrones por Estructura</h4>
+              <p><strong>1. Cápsula Renal (Cierre de Nefrotomía):</strong> <strong>Monofilamento absorbible sintético</strong> (Poliglecaprona 25 o Polidioxanona 3-0 a 4-0) con aguja ahusada (<em>taper point</em>) curva. <strong>Patrón:</strong> Continuo simple o puntos en <strong>colchonero horizontal interrumpido</strong> apoyados sobre la cápsula fibrosa (en cápsulas friables, interponer bandas de grasa perirrenal u omento como almohadilla o <em>pledget</em> para evitar que el hilo corte el tejido).</p>
+              <p><strong>2. Pelvis Renal (Pielolitotomía):</strong> Monofilamento absorbible <strong>5-0 a 6-0</strong> (Poliglecaprona 25 o PDS) en patrón continuo simple aposicional sin penetrar profundamente la luz pélvica.</p>
+              <p><strong>3. Pedículo Vascular (Ureteronefrectomía):</strong> Doble ligadura circunferencial más ligadura de transfixión distal en la arteria renal usando <strong>Polidioxanona (PDS) o Polipropileno 2-0 a 3-0</strong>; ligar el uréter distal cerca de la vejiga con monofilamento absorbible 3-0.</p>
+            </div>
+          </div>
+
+          <!-- ESQUEMA VECTORIAL ANATÓMICO Y DE SUTURA CAPSULAR -->
+          <div>
+            <div class="svg-box">
+              <svg viewBox="0 0 460 410" style="width:100%; height:auto; display:block;" role="img" aria-label="Esquema anatómico de nefrotomía en línea de Brödel y sutura capsular">
+                <text x="230" y="24" text-anchor="middle" font-weight="800" font-size="13" fill="#0f172a">ESQUEMA: LÍNEA DE BRÖDEL Y SUTURA CAPSULAR</text>
+
+                <!-- SILUETA RIÑÓN -->
+                <path d="M 240 55 C 335 55, 390 120, 390 205 C 390 290, 335 355, 240 355 C 185 355, 165 315, 165 265 C 165 235, 145 230, 145 205 C 145 180, 165 175, 165 145 C 165 95, 185 55, 240 55 Z" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+
+                <!-- CORTEZA Y MÉDULA -->
+                <path d="M 242 82 C 312 82, 355 132, 355 205 C 355 278, 312 328, 242 328 C 202 328, 190 295, 190 255 L 190 155 C 190 115, 202 82, 242 82 Z" fill="#fecaca" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+                <!-- PELVIS RENAL Y URÉTER -->
+                <path d="M 155 185 L 220 175 L 220 235 L 155 225 L 75 225 L 75 385 L 95 385 L 95 238 L 155 225 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="115" y="340" font-size="11" font-weight="700" fill="#92400e">Uréter</text>
+
+                <!-- VASOS HILIARES -->
+                <path d="M 40 165 L 175 165" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>
+                <text x="42" y="153" font-size="11" font-weight="700" fill="#991b1b">Arteria Renal (Clamp Bulldog)</text>
+
+                <path d="M 40 192 L 175 192" stroke="#2563eb" stroke-width="8" stroke-linecap="round"/>
+                <text x="42" y="210" font-size="11" font-weight="700" fill="#1e40af">Vena Renal</text>
+
+                <!-- LÍNEA DE BRÖDEL -->
+                <path d="M 372 118 C 392 165, 392 245, 372 292" fill="none" stroke="#0f172a" stroke-width="3" stroke-dasharray="6 4"/>
+                <text x="315" y="45" font-size="11" font-weight="800" fill="#0f172a">Línea Avascular de Brödel</text>
+                <line x1="355" y1="52" x2="375" y2="115" stroke="#0f172a" stroke-width="1.5"/>
+
+                <!-- PUNTOS DE SUTURA COLCHONERO CAPSULAR -->
+                <rect x="364" y="140" width="16" height="10" rx="2" fill="#2563eb"/>
+                <rect x="368" y="175" width="16" height="10" rx="2" fill="#2563eb"/>
+                <rect x="368" y="210" width="16" height="10" rx="2" fill="#2563eb"/>
+                <rect x="364" y="245" width="16" height="10" rx="2" fill="#2563eb"/>
+
+                <rect x="200" y="366" width="245" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+                <text x="322" y="382" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">Cierre Capsular: Colchonero horizontal</text>
+                <text x="322" y="396" text-anchor="middle" font-size="10" fill="#1e3a8a">Monofilamento absorbible 3-0 / 4-0 (sin espacios muertos)</text>
+              </svg>
+            </div>
+
+            <div class="img-strip" style="margin-top:14px;">
+              <figure class="img-card">
+                <img src="../assets/img/rinon/diagrama-nefrotomia-brodel.png" alt="Diagrama nefrotomía de Brödel" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="img-fallback"><span>Opcional subir:</span><code>assets/img/rinon/diagrama-nefrotomia-brodel.png</code></div>
+                <figcaption>Nefrotomía anatrófica y extracción de nefrolito.</figcaption>
+              </figure>
+              <figure class="img-card">
+                <img src="../assets/img/suturas/sutura-rinon-colchonero.png" alt="Sutura capsular renal" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="img-fallback"><span>Opcional subir:</span><code>assets/img/suturas/sutura-rinon-colchonero.png</code></div>
+                <figcaption>Afrontamiento capsular hermético anti-urinoma.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Autor: Santiago Guepud</strong> · Portafolio Estudiantil: Técnicas Quirúrgicas del Sistema Urinario · UDLA (MVET4331)</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const order = ["algoritmo", "infografia", "tabla", "esquema"];
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const panels = document.querySelectorAll(".view-panel");
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+
+      let currentIdx = 0;
+
+      function showView(index) {
+        currentIdx = Math.max(0, Math.min(index, order.length - 1));
+        const activeId = order[currentIdx];
+
+        tabButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.target === activeId);
+        });
+
+        panels.forEach((panel) => {
+          panel.classList.toggle("active", panel.id === activeId);
+        });
+
+        prevBtn.disabled = currentIdx === 0;
+        nextBtn.disabled = currentIdx === order.length - 1;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = order.indexOf(btn.dataset.target);
+          if (idx !== -1) showView(idx);
+        });
+      });
+
+      prevBtn.addEventListener("click", () => showView(currentIdx - 1));
+      nextBtn.addEventListener("click", () => showView(currentIdx + 1));
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") showView(currentIdx - 1);
+        if (e.key === "ArrowRight") showView(currentIdx + 1);
+      });
+
+      showView(0);
+    });
+  </script>
+</body>
+</html>
